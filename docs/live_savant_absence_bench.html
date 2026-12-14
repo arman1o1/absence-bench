@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><title>AbsenceBench · subq-savant-1.4</title>
+<style>
+  body { margin:0; background:#070b14; color:#e2e8f0; font-family:-apple-system,BlinkMacSystemFont,Inter,sans-serif; }
+  .wrap { max-width:1040px; margin:0 auto; padding:28px 20px 60px; }
+  .hero, .panel { background:#0e1626; border:1px solid #1e2d4a; border-radius:16px; padding:22px; margin-bottom:20px; }
+  .brand { font-family:monospace; color:#38bdf8; font-size:12.5px; text-transform:uppercase; letter-spacing:.06em; }
+  h1 { margin:6px 0 8px; font-size:26px; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin-top:16px; }
+  .kpi { background:#070b14; border:1px solid #1e2d4a; border-radius:10px; padding:12px; }
+  .kl { font-size:11px; color:#94a3b8; text-transform:uppercase; }
+  .kv { font-size:22px; font-weight:700; font-family:monospace; margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:9px 10px; border-bottom:1px solid #1e2d4a; }
+  th { color:#94a3b8; font-size:11.5px; text-transform:uppercase; }
+  .ok { background:rgba(52,211,153,.18); color:#6ee7b7; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+  .fail { background:rgba(255,92,124,.18); color:#ff8aa1; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:700; }
+</style></head>
+<body><div class="wrap">
+  <header class="hero">
+    <div class="brand">AbsenceBench · Global Negative-Proof Scaling Benchmark · subq-savant-1.4</div>
+    <h1>Finding the 1 Unguarded Route Across Millions of Tokens</h1>
+    <p style="color:#cbd5e1;margin:0;">Standard RAG cannot retrieve missing code. AbsenceBench measures exact negative-proof accuracy and latency across extreme context scales.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="kl">Pass Rate</div><div class="kv" style="color:#34d399;">5/5</div></div>
+      <div class="kpi"><div class="kl">Max Context Tested</div><div class="kv">3.09M tok</div></div>
+      <div class="kpi"><div class="kl">Total Sweep Cost</div><div class="kv">$0.6835</div></div>
+      <div class="kpi"><div class="kl">RAG Baseline</div><div class="kv" style="color:#ff5c7c;">0% (Blind)</div></div>
+    </div>
+  </header>
+  <section class="panel"><h2>Context-Length Scaling Curve (Latency &amp; Accuracy)</h2><svg viewBox="0 0 920 260" style="width:100%;height:auto;background:#09101f;border-radius:12px;border:1px solid #1e2d4a;"><line x1="70" y1="210" x2="880" y2="210" stroke="#334155" stroke-width="1.5"/><line x1="70" y1="30" x2="70" y2="210" stroke="#334155" stroke-width="1.5"/><polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="102.4,196.9 201.1,184.9 326.7,93.7 584.1,76.2 841.4,53.5"/><circle cx="102.4" cy="196.9" r="7" fill="#34d399" stroke="#070b14" stroke-width="2"/><text x="102.4" y="184.9" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">129K (6.0s)</text><circle cx="201.1" cy="184.9" r="7" fill="#34d399" stroke="#070b14" stroke-width="2"/><text x="201.1" y="172.9" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">525K (11.4s)</text><circle cx="326.7" cy="93.7" r="7" fill="#34d399" stroke="#070b14" stroke-width="2"/><text x="326.7" y="81.7" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">1.03M (53.0s)</text><circle cx="584.1" cy="76.2" r="7" fill="#34d399" stroke="#070b14" stroke-width="2"/><text x="584.1" y="64.2" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">2.06M (60.9s)</text><circle cx="841.4" cy="53.5" r="7" fill="#34d399" stroke="#070b14" stroke-width="2"/><text x="841.4" y="41.5" text-anchor="middle" fill="#e2e8f0" font-size="11" font-family="monospace">3.09M (71.3s)</text><text x="460.0" y="248" text-anchor="middle" fill="#94a3b8" font-size="12">Prompt Context Length (Tokens) · Green = Exact Missing Handler Found</text></svg></section>
+  <section class="panel"><h2>Per-Scale Benchmark Results</h2>
+    <table><thead><tr><th>Prompt Tokens</th><th>Microservice Size</th><th>Missing Auth Handler</th><th>Latency</th><th>Cost</th><th>Verdict</th></tr></thead>
+    <tbody><tr><td>129,675</td><td>775 routes</td><td><code>handle_payouts_0480</code></td><td>6.0s</td><td>$0.0130</td><td><span class="ok">PASS</span></td></tr><tr><td>525,113</td><td>3,103 routes</td><td><code>handle_audit_1923</code></td><td>11.4s</td><td>$0.0526</td><td><span class="ok">PASS</span></td></tr><tr><td>1,028,243</td><td>6,060 routes</td><td><code>handle_ledger_3757</code></td><td>53.0s</td><td>$0.1029</td><td><span class="ok">PASS</span></td></tr><tr><td>2,059,524</td><td>12,121 routes</td><td><code>handle_billing_7515</code></td><td>60.9s</td><td>$0.2060</td><td><span class="ok">PASS</span></td></tr><tr><td>3,090,633</td><td>18,181 routes</td><td><code>handle_schedules_11272</code></td><td>71.3s</td><td>$0.3091</td><td><span class="ok">PASS</span></td></tr></tbody></table>
+  </section>
+</div></body></html>
