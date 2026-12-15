@@ -1,12 +1,12 @@
-﻿# AbsenceBench
+# AbsenceBench
 
 **Open-source 4M-token Global Absence Detection (Negative-Proof) & Context-Rot Scaling Benchmark.**
 
-Standard needle-in-a-haystack benchmarks test whether a model can find a sentence that *exists*â€”which simple RAG or grep solves trivially. **AbsenceBench** tests **Global Absence Detection**: given up to **18,181 microservice route handlers** (3.09M+ tokens) where every single handler enforces `require_auth(...)` **except one**, find the single unguarded handler. Because there is no keyword or embedding for *missing* code, standard RAG scores **0%**.
+Standard needle-in-a-haystack benchmarks test whether a model can find a sentence that *exists* – which simple RAG or grep solves trivially. **AbsenceBench** tests **Global Absence Detection**: given up to **18,181 microservice route handlers** (3.09M+ tokens) where every single handler enforces `require_auth(...)` **except one**, find the single unguarded handler. Because there is no keyword or embedding for *missing* code, standard RAG scores **0%**.
 
 ---
 
-## Live SubQ Savant 1.4 Scaling Curve (129K â†’ 3.09M Tokens Â· 5/5 PASS)
+## Live SubQ Savant 1.4 Scaling Curve (129K → 3.09M Tokens · 5/5 PASS)
 
 Executed live against `subq-savant-1.4` (`docs/live_savant_absence_bench.html`):
 
@@ -18,8 +18,8 @@ Executed live against `subq-savant-1.4` (`docs/live_savant_absence_bench.html`):
 | **2,059,524** | 12,121 routes | `handle_billing_7515` | 60.9s | \$0.2060 | **PASS** |
 | **3,090,633** | **18,181 routes** | **`handle_schedules_11272`** | **71.3s** | **\$0.3091** | **PASS** |
 
-- **5 / 5 exact negative-proof accuracy** all the way to **3.09 million tokens** (3Ã— larger than 1M dense models).
-- **Sub-linear wall-clock scaling** from 1M to 3M tokens (**53.0s â†’ 60.9s â†’ 71.3s**).
+- **5 / 5 exact negative-proof accuracy** all the way to **3.09 million tokens** (3× larger than 1M dense models).
+- **Sub-linear wall-clock scaling** from 1M to 3M tokens (**53.0s → 60.9s → 71.3s**).
 
 ---
 
